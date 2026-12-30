@@ -1,0 +1,108 @@
+/*-- scss:defaults --*/
+// The system font, not the web font cosmo loads, and the PDF's link blue.
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-monospace: SFMono-Regular, Menlo, Consolas, monospace;
+$link-color: #0B5CAD;
+// Nor the theme's web font from Google, which the published site's
+// Content-Security-Policy would block anyway.
+$web-font-path: false;
+
+/*-- scss:rules --*/
+// Tables with a shaded header ruled off below, zebra rows and light rules
+// between columns, so a table stands apart from the prose around it. Shades
+// of the text colour, so dark mode works too.
+.table {
+  --bs-table-striped-bg: rgba(var(--bs-emphasis-color-rgb), 0.045);
+  border: 1px solid rgba(var(--bs-emphasis-color-rgb), 0.1);
+}
+.table > thead > tr > th {
+  background-color: rgba(var(--bs-emphasis-color-rgb), 0.045);
+}
+// The rule under the whole header, not under each row of a two-row one.
+.table > thead > tr:last-child > th, .table > thead > tr > th[rowspan] {
+  border-bottom: 2px solid $link-color;
+}
+.table > tbody > tr:nth-of-type(even) > * {
+  --bs-table-bg-type: var(--bs-table-striped-bg);
+}
+.table td + td, .table th + th {
+  border-left: 1px solid rgba(var(--bs-emphasis-color-rgb), 0.1);
+}
+// A word wider than its column (an identifier such as sensorConditionedImage)
+// breaks inside the cell rather than push the table past the page's right edge.
+// break-word alone does not do it: it keeps a cell as wide as its longest word,
+// so the columns cannot shrink. A table whose source sets column widths gets a
+// <colgroup>; a fixed layout keeps those widths and lets the word break to fit.
+// Other tables keep the automatic layout, which squeezes a column to one
+// character if the cell may break anywhere.
+.table td, .table th {
+  overflow-wrap: break-word;
+}
+.table:has(> colgroup) {
+  table-layout: fixed;
+}
+// A merged cell draws the rule to its right: the rows it spans start their
+// own cells after it, so they have no neighbour to draw one.
+.table td[rowspan], .table th[rowspan] {
+  border-right: 1px solid rgba(var(--bs-emphasis-color-rgb), 0.1);
+}
+// A display equation wider than the column scrolls sideways rather than run
+// past it. KaTeX pins an equation's number to the right edge, where a wide
+// equation runs under it: give the number room of its own instead, between
+// equal spacers so the equation stays centred while there is room. `body`,
+// to outrank katex.min.css, which the page loads after this.
+body .katex-display {
+  overflow: auto hidden;
+  padding: 0.2em 0;
+}
+body .katex-display > .katex > .katex-html:has(> .katex-tag) {
+  display: flex;
+  align-items: baseline;
+}
+body .katex-display > .katex > .katex-html:has(> .katex-tag)::before {
+  content: "";
+  flex: 1 1 0;
+}
+body .katex-display > .katex > .katex-html > .katex-tag {
+  position: static;
+  flex: 1 1 0;
+  min-width: max-content;
+  padding-left: 1em;
+  text-align: right;
+}
+
+// Colour, from doc.lua's COLOURS: [text]{.colour-red}, and a table cell that is
+// one span, [text]{.fill-green}. A fill keeps black text, in dark mode too.
+$colours: (
+  green: ("#7aff3e", "#1b7f3b"),
+  yellow: ("#fff046", "#9a7b00"),
+  pink: ("#fc7dbf", "#c2185b"),
+  red: ("#ff8a80", "#d32f2f"),
+  orange: ("#ffc266", "#c25100"),
+  blue: ("#8ec5ff", "#1565c0"),
+  grey: ("#b0b3b2", "#666666"),
+);
+@each $name, $shades in $colours {
+  td.fill-#{$name}, th.fill-#{$name} {
+    background-color: #{nth($shades, 1)};
+    color: #000;
+  }
+  .colour-#{$name} {
+    color: #{nth($shades, 2)};
+  }
+}
+
+// ::: {.fixme}: a note for the authors, set apart from the specification.
+.fixme {
+  border-left: 4px solid #d4a017;
+  background-color: rgba(212, 160, 23, 0.12);
+  padding: 0.5em 0.9em;
+  margin: 1em 0;
+}
+.fixme > :last-child {
+  margin-bottom: 0;
+}
+.fixme > .fixme-title {
+  font-weight: bold;
+  color: #d4a017;
+}

@@ -1,0 +1,61 @@
+# A document as a Quarto book: the website and the PDF from one project.
+#
+# book.py copies this directory to build/quarto/, writes the chapters
+# beside it, and fills in what comes from src/: the title, the chapter and
+# appendix lists, and the doc-* values (version, document number, ...).
+
+project:
+  type: book
+  output-dir: ../html
+  # KaTeX, served with the site: katex/README.md.
+  resources: [katex/]
+
+quarto-required: ">= 1.10"
+
+book:
+  # document.pdf, served at <site>/document.pdf and linked from the navbar.
+  output-file: document
+  downloads: [pdf]
+  search: true
+  # The document's repository, from its src/document.yml: book.py fills it in.
+  repo-url: ""
+  repo-actions: [issue]
+  page-footer: {}
+
+crossref:
+  fig-prefix: Fig.
+  tbl-prefix: Table
+  eq-prefix: Eq.
+  sec-prefix: Section
+  chapters: true
+
+# Without Pandoc's numbered example lists, (@sec-x) at the start of a line is
+# a cross-reference like any other, not a list item.
+from: markdown-example_lists
+filters: [doc.lua]
+number-sections: true
+number-depth: 4
+
+format:
+  html:
+    # doc.scss: the system font and shaded tables.
+    theme:
+      light: [cosmo, doc.scss]
+      dark: [darkly, doc.scss]
+    toc: true
+    toc-depth: 4
+    # KaTeX from the site itself, since the published site's
+    # Content-Security-Policy blocks it from a CDN: katex/README.md. The url
+    # is the front page's; book.py gives each chapter its own.
+    html-math-method:
+      method: katex
+      url: katex/
+    reference-location: margin
+  typst:
+    # Title page, footer, TOC and numbering come from template.typ, through
+    # our own typst-show.typ partial in place of Quarto's.
+    template-partials: [typst-show.typ]
+    font-paths: [fonts]
+    toc: false
+    # Typst's own code highlighting.
+    syntax-highlighting: idiomatic

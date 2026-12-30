@@ -1,0 +1,52 @@
+[project]
+name = "doc-quarto"
+version = "0.3.0"
+description = "Builds a long technical document, written as Markdown, into a website and a PDF with Quarto"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "David Saykin", email = "saykindavid@gmail.com" }]
+keywords = ["quarto", "typst", "documentation", "specification", "pdf", "markdown"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Documentation",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+requires-python = ">=3.12,<3.13"
+# Quarto itself is not a Python package; `doc-quarto install-quarto` fetches it.
+dependencies = [
+    "defusedxml>=0.7.1",
+    "fonttools>=4.66.0",
+    "pillow>=12.0",
+    "pytest>=8.0",
+    "pyyaml>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/saykind/doc-quarto"
+Issues = "https://github.com/saykind/doc-quarto/issues"
+Releases = "https://github.com/saykind/doc-quarto/releases"
+
+[project.scripts]
+doc-quarto = "doc_quarto.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.8,<0.13"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["ruff>=0.1.0"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["src/doc_quarto/theme"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "EXE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,7 @@
+# Version of the document itself — the content under src/.
+# Use semantic versioning X.Y.Z:
+#  - X — major; controlled by the user/owner only.
+#  - Y — structural changes (new/removed subsection, reordered structure).
+#  - Z — any minor change (typo/grammar, wording, value tweak).
+
+version: 1.1.2
