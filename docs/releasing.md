@@ -11,5 +11,8 @@ with the wheel and the source distribution attached to its GitHub release.
 4. `git tag vX.Y.Z && git push origin vX.Y.Z`
 5. `gh release create vX.Y.Z dist/doc_quarto-X.Y.Z* --verify-tag --generate-notes`
 
-To publish to PyPI as well, `uv publish` with a PyPI token (or a trusted
-publisher configured for this repository).
+Publishing a GitHub release also runs `.github/workflows/release.yml`, which
+uploads that tag to PyPI by trusted publishing (no token). A version already
+on PyPI cannot be uploaded again, so a mistake means a new version. To publish
+an existing tag by hand: Actions > "Publish to PyPI" > Run workflow, with the
+tag.
