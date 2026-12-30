@@ -38,7 +38,7 @@ the Quarto on the PATH is already the pinned version, as with
 `brew install --cask quarto`.)
 
 A document repository has `src/` (layout and rules: [docs/design.md](docs/design.md)),
-including `src/document.yml` (title-page details, `repo_url`, and an optional
+including `src/document.yml` (`repo_url`, `document_number`, `authors`, and an optional
 `organization` and `notice` for the PDF's footer) and `src/version.yml`.
 `tests/fixtures/` has an example of each. Its `tests/test_document.py` is one
 line, `from doc_quarto.testing import *  # noqa: F403`, which runs the checks

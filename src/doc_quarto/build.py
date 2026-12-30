@@ -111,23 +111,9 @@ def metadata() -> dict:
         "doc-quarto-version": importlib.metadata.version("doc-quarto"),
         "doc-version": spec_version(),
         "doc-number": meta["document_number"],
-        "doc-eco": meta.get("eco", ""),
-        "doc-approved-by": meta.get("approved_by", ""),
         "doc-organization": meta.get("organization", ""),
         "doc-notice": meta.get("notice", ""),
-        "doc-generated-by": last_author(),
     }
-
-
-def last_author() -> str:
-    """Who last changed the content: the author of the newest commit to src/."""
-    result = subprocess.run(
-        ["git", "log", "-1", "--format=%an", "--", str(SRC)],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-    )
-    return result.stdout.strip() if result.returncode == 0 else ""
 
 
 def spec_version() -> str:

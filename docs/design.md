@@ -42,8 +42,8 @@ orders siblings and is stripped before it reaches a URL. Numbering runs from
 `99-appendix/` pinned last as the lettered appendices. Adding a subsection
 means adding a file. [`src/version.yml`](../tests/fixtures/version.yml) carries the
 version of the specification, [`src/document.yml`](../tests/fixtures/document.yml) the
-rest of the title page: document number, change order, approver, authors, and
-an optional organization and notice for the PDF's footer.
+rest of the title page and footer: document number, authors, and an optional
+organization and notice.
 
 [Quarto](https://quarto.org) turns that into both outputs, from one config:
 
