@@ -1,6 +1,6 @@
 # doc-quarto
 
-[![version](https://img.shields.io/badge/version-0.3.0-blue)](https://github.com/saykind/doc-quarto/releases)
+[![version](https://img.shields.io/badge/version-0.3.1-blue)](https://github.com/saykind/doc-quarto/releases)
 [![CI](https://github.com/saykind/doc-quarto/actions/workflows/ci.yml/badge.svg)](https://github.com/saykind/doc-quarto/actions/workflows/ci.yml)
 
 A build for long technical documents (specifications, requirements, manuals):
@@ -16,7 +16,7 @@ It is on [PyPI](https://pypi.org/project/doc-quarto/). A document's
 
 ```toml
 [project]
-dependencies = ["doc-quarto==0.3.0"]
+dependencies = ["doc-quarto==0.3.1"]
 ```
 
 (Each release's wheel is also on the
