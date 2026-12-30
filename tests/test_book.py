@@ -26,9 +26,6 @@ META = {
     "doc-quarto-version": "9.9.9",
     "doc-version": "1.0.0",
     "doc-number": "DOC_1",
-    "doc-eco": "ECO_1",
-    "doc-approved-by": "Someone",
-    "doc-generated-by": "A. Author",
 }
 
 

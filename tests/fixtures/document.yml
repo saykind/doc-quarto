@@ -1,10 +1,7 @@
 # Title-page details for the PDF. The version lives in version.yml.
 repo_url: https://example.com/org/doc
 document_number: DOC-0001
-# Optional: the title page's change-order and approval boxes, the footer's
-# organization and its notice.
-eco: ECO-0001
-approved_by: Jane Approver
+# Optional: the PDF footer's organization and notice.
 organization: Example Organization
 notice: This document is released under the terms of the Creative Commons Attribution 4.0 International License.
 authors:
