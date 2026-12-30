@@ -11,15 +11,16 @@ this package.
 
 ## Using it from a document repository
 
-Install a release wheel (see [Releases](https://github.com/saykind/doc-quarto/releases))
-or depend on it from a document's `pyproject.toml`:
+It is on [PyPI](https://pypi.org/project/doc-quarto/). A document's
+`pyproject.toml` pins a version:
 
 ```toml
 [project]
-dependencies = [
-    "doc-quarto @ https://github.com/saykind/doc-quarto/releases/download/v0.3.0/doc_quarto-0.3.0-py3-none-any.whl",
-]
+dependencies = ["doc-quarto==0.3.0"]
 ```
+
+(Each release's wheel is also on the
+[Releases](https://github.com/saykind/doc-quarto/releases) page.)
 
 `uv sync` installs it, with the theme, fonts and KaTeX, into the document's
 own `.venv`: nothing to clone. The package needs Python 3.12. Then, from the
